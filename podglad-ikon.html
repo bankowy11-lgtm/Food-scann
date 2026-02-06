@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodScan Pro - Podgląd ikon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .icon-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .icon-sizes {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .icon-size {
+            text-align: center;
+        }
+        .icon-size p {
+            margin-top: 10px;
+            color: #6b7280;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .shape-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .shape {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+            background: #f3f4f6;
+        }
+        .shape img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .shape p {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+        .circle { border-radius: 50%; }
+        .rounded { border-radius: 23%; }
+        .squircle {
+            border-radius: 50px;
+            clip-path: path('M 50 0 C 22 0 0 22 0 50 L 0 150 C 0 178 22 200 50 200 L 150 200 C 178 200 200 178 200 150 L 200 50 C 200 22 178 0 150 0 Z');
+        }
+        .info {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .info h3 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .info ul {
+            margin-left: 20px;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .color {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .color span {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 10px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 FoodScan Pro - Podgląd ikon</h1>
+        
+        <div class="grid">
+            <!-- Główna ikona -->
+            <div class="card">
+                <h2>📱 Ikona główna (icon.svg)</h2>
+                <div class="icon-display">
+                    <img src="icon.svg" alt="FoodScan Pro Icon" style="width: 200px; height: 200px; border-radius: 45px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                </div>
+                <div class="icon-sizes">
+                    <div class="icon-size">
+                        <img src="icon.svg" alt="Icon" style="width: 64px; height: 64px; border-radius: 14px;">
+                        <p>64×64</p>
+                    </div>
+                    <div class="icon-size">
+                        <img src="icon.svg" alt="Icon" style="width: 96px; height: 96px; border-radius: 21px;">
+                        <p>96×96</p>
+                    </div>
+                    <div class="icon-size">
+                        <img src="icon.svg" alt="Icon" style="width: 128px; height: 128px; border-radius: 28px;">
+                        <p>128×128</p>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>Wykorzystanie:</h3>
+                    <ul>
+                        <li>Ikona aplikacji na ekranie głównym</li>
+                        <li>Favicon w przeglądarce</li>
+                        <li>Logo w splash screen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ikona maskable -->
+            <div class="card">
+                <h2>🤖 Ikona adaptacyjna (icon-maskable.svg)</h2>
+                <div class="icon-display">
+                    <img src="icon-maskable.svg" alt="Maskable Icon" style="width: 200px; height: 200px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                </div>
+                <div class="info">
+                    <h3>Kształty na Androidzie:</h3>
+                </div>
+                <div class="shape-preview">
+                    <div>
+                        <div class="shape circle">
+                            <img src="icon-maskable.svg" alt="Circle">
+                        </div>
+                        <p>Koło</p>
+                    </div>
+                    <div>
+                        <div class="shape rounded">
+                            <img src="icon-maskable.svg" alt="Rounded">
+                        </div>
+                        <p>Zaokrąglone</p>
+                    </div>
+                    <div>
+                        <div class="shape">
+                            <img src="icon-maskable.svg" alt="Square">
+                        </div>
+                        <p>Kwadrat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paleta kolorów -->
+            <div class="card">
+                <h2>🎨 Paleta kolorów</h2>
+                <div class="color-palette">
+                    <div class="color" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <span>Tło</span>
+                    </div>
+                    <div class="color" style="background: linear-gradient(180deg, #ff6b6b, #ee5a6f);">
+                        <span>Jabłko</span>
+                    </div>
+                    <div class="color" style="background: #4ade80;">
+                        <span>Liść</span>
+                    </div>
+                    <div class="color" style="background: white; border: 2px solid #e5e7eb;">
+                        <span>Panel</span>
+                    </div>
+                    <div class="color" style="background: #1a1a1a;">
+                        <span>Kod</span>
+                    </div>
+                </div>
+                <div class="info" style="margin-top: 40px;">
+                    <h3>Szczegóły techniczne:</h3>
+                    <ul>
+                        <li>Format: SVG (wektorowy)</li>
+                        <li>Rozmiar: 512×512px</li>
+                        <li>Waga pliku: ~3KB</li>
+                        <li>Skalowanie: Nieskończone</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Porównanie -->
+        <div class="card">
+            <h2>📊 Porównanie obu wersji</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <img src="icon.svg" alt="Icon" style="width: 150px; height: 150px; border-radius: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <h3 style="margin-top: 20px; color: #1f2937;">icon.svg</h3>
+                    <p style="color: #6b7280; margin-top: 10px; font-size: 14px;">
+                        Pełny design z wszystkimi elementami.<br>
+                        Używana na iOS i w przeglądarce.
+                    </p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="icon-maskable.svg" alt="Maskable" style="width: 150px; height: 150px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    <h3 style="margin-top: 20px; color: #1f2937;">icon-maskable.svg</h3>
+                    <p style="color: #6b7280; margin-top: 10px; font-size: 14px;">
+                        Bezpieczna strefa (safe area 80%).<br>
+                        Adaptacyjna ikona dla Androida.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
